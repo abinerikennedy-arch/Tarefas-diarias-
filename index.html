@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Zenith Tasks | Produtividade Premium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 10% 20%, rgba(15, 25, 45, 1) 0%, rgba(8, 12, 25, 1) 100%);
+      min-height: 100vh;
+      color: #f1f5f9;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    /* tema claro premium */
+    body.light {
+      background: radial-gradient(circle at 10% 20%, #fef9e8 0%, #f0ede8 100%);
+      color: #0a0c15;
+    }
+
+    body.light .glass-card,
+    body.light .stats-card,
+    body.light .task-item {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.08);
+      color: #1e293b;
+    }
+
+    body.light .task-item {
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    body.light .input-field,
+    body.light .select-field {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+    }
+
+    body.light .stat-number {
+      color: #0f172a;
+    }
+
+    /* componentes principais */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px;
+    }
+
+    /* header com gradiente */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .logo-area h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #c084fc, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-area p {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-top: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 40px;
+      padding: 10px 20px;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #e2e8f0;
+    }
+
+    .theme-btn i {
+      font-size: 1.1rem;
+    }
+
+    .theme-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(0.97);
+    }
+
+    /* grid principal */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 28px;
+    }
+
+    /* cards modernos */
+    .glass-card {
+      background: rgba(18, 25, 45, 0.75);
+      backdrop-filter: blur(16px);
+      border-radius: 36px;
+      padding: 24px;
+      border: 1px solid rgba(71, 85, 105, 0.5);
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 20px 35px -15px rgba(0, 0, 0, 0.3);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 25px 40px -18px rgba(0, 0, 0, 0.4);
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-left: 4px solid #8b5cf6;
+      padding-left: 14px;
+    }
+
+    .input-field, .select-field {
+      width: 100%;
+      padding: 14px 16px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 24px;
+      font-size: 0.95rem;
+      color: #f1f5f9;
+      margin-top: 12px;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .input-field:focus, .select-field:focus {
+      outline: none;
+      border-color: #a855f7;
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(95deg, #7c3aed, #38bdf8);
+      border: none;
+      padding: 14px;
+      border-radius: 32px;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 20px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      transform: scale(0.98);
+      background: linear-gradient(95deg, #6d28d9, #0ea5e9);
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
+    }
+
+    .progress-block {
+      margin-top: 28px;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 28px;
+      padding: 14px 12px;
+    }
+
+    progress {
+      width: 100%;
+      height: 12px;
+      border-radius: 30px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    progress::-webkit-progress-bar { background-color: #1e293b; border-radius: 30px; }
+    progress::-webkit-progress-value { background: linear-gradient(90deg, #8b5cf6, #22d3ee); border-radius: 30px; }
+
+    /* stats cards superiores */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .stats-card {
+      background: rgba(17, 24, 39, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 20px 12px;
+      text-align: center;
+      border: 1px solid rgba(71, 85, 105, 0.4);
+      transition: all 0.2s;
+    }
+
+    .stats-card i {
+      font-size: 1.7rem;
+      background: linear-gradient(145deg, #c084fc, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stat-number {
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin: 8px 0 4px;
+      letter-spacing: -1px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+
+    /* barra de ferramentas elegante */
+    .toolbar-modern {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .search-wrapper {
+      flex: 2;
+      position: relative;
+    }
+
+    .search-wrapper i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+    }
+
+    .search-wrapper input {
+      padding-left: 42px;
+    }
+
+    .filter-select {
+      flex: 1;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid #334155;
+      border-radius: 32px;
+      padding: 0 18px;
+      font-weight: 500;
+      transition: 0.2s;
+      color: #e2e8f0;
+    }
+
+    .btn-ghost:hover {
+      background: #ef4444;
+      border-color: #ef4444;
+      color: white;
+    }
+
+    /* lista de tarefas */
+    .tasks-container {
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .task-item {
+      background: #0f172a;
+      border-radius: 24px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s;
+      border-left: 5px solid;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .task-left {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      flex: 1;
+    }
+
+    .task-check {
+      margin-top: 4px;
+      transform: scale(1.2);
+      cursor: pointer;
+      accent-color: #8b5cf6;
+    }
+
+    .task-content {
+      flex: 1;
+    }
+
+    .task-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      align-items: center;
+    }
+
+    .badge {
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.7rem;
+      background: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-work { background: #3b82f6; color: white; }
+    .badge-study { background: #8b5cf6; color: white; }
+    .badge-personal { background: #ec489a; color: white; }
+    .badge-health { background: #10b981; color: white; }
+
+    .priority-high { border-left-color: #ef4444; }
+    .priority-medium { border-left-color: #f59e0b; }
+    .priority-low { border-left-color: #10b981; }
+
+    .task.done .task-title {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .btn-delete {
+      background: none;
+      border: none;
+      color: #ef4444;
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 40px;
+      transition: 0.2s;
+      width: auto;
+    }
+
+    .btn-delete:hover {
+      background: #ef444420;
+      transform: scale(1.05);
+    }
+
+    /* responsivo */
+    @media (max-width: 880px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .container { padding: 18px; }
+    }
+
+    /* scroll bonito */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1e293b;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8b5cf6;
+      border-radius: 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: #94a3b8;
+    }
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="logo-area">
+      <h1><i class="fas fa-crown" style="background: none; -webkit-background-clip: unset; color: #eab308;"></i> Zenith Tasks</h1>
+      <p><i class="fas fa-bolt"></i> performance máxima · foco inteligente</p>
+    </div>
+    <button class="theme-btn" id="themeToggleBtn"><i class="fas fa-moon"></i> <span>Tema Claro</span></button>
+  </div>
+
+  <div class="dashboard-grid">
+    <!-- coluna da esquerda - criação -->
+    <div>
+      <div class="glass-card">
+        <div class="section-title">
+          <i class="fas fa-plus-circle" style="color:#a855f7"></i> Nova Tarefa
+        </div>
+        <input type="text" id="txt" class="input-field" placeholder="Escreva sua missão... ✍️">
+        <select id="cat" class="select-field">
+          <option value="Trabalho">💼 Trabalho</option>
+          <option value="Estudo">📚 Estudo</option>
+          <option value="Pessoal">🧘 Pessoal</option>
+          <option value="Saúde">🏋️ Saúde</option>
+        </select>
+        <select id="prio" class="select-field">
+          <option value="Alta">🔴 Alta Prioridade</option>
+          <option value="Média">🟠 Média Prioridade</option>
+          <option value="Baixa">🟢 Baixa Prioridade</option>
+        </select>
+        <input type="date" id="dateTask" class="input-field">
+        <button class="btn-primary" onclick="addTask()"><i class="fas fa-feather-alt"></i> Adicionar Tarefa</button>
+        
+        <div class="progress-block">
+          <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 6px;">
+            <span><i class="fas fa-chart-line"></i> Progresso diário</span>
+            <span id="percentDisplay" style="font-weight: 700;">0%</span>
+          </div>
+          <progress id="prog" value="0" max="100"></progress>
+        </div>
+      </div>
+    </div>
+
+    <!-- coluna da direita - listagem -->
+    <div>
+      <div class="stats-row">
+        <div class="stats-card"><i class="fas fa-tasks"></i><div class="stat-number" id="totalCount">0</div><div class="stat-label">Total</div></div>
+        <div class="stats-card"><i class="fas fa-check-circle" style="color:#22c55e"></i><div class="stat-number" id="doneCount">0</div><div class="stat-label">Concluídas</div></div>
+        <div class="stats-card"><i class="fas fa-hourglass-half"></i><div class="stat-number" id="pendingCount">0</div><div class="stat-label">Pendentes</div></div>
+      </div>
+
+      <div class="glass-card" style="padding: 22px;">
+        <div class="toolbar-modern">
+          <div class="search-wrapper">
+            <i class="fas fa-search"></i>
+            <input type="text" id="search" class="input-field" style="margin-top: 0;" placeholder="Buscar tarefas...">
+          </div>
+          <select id="filter" class="select-field filter-select" style="margin-top: 0;">
+            <option value="all">📋 Todas</option>
+            <option value="open">⏳ Pendentes</option>
+            <option value="done">✅ Concluídas</option>
+          </select>
+          <button class="btn-ghost" onclick="clearCompletedTasks()"><i class="fas fa-trash-alt"></i> Limpar Feitas</button>
+        </div>
+        <div id="tasksList" class="tasks-container"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ======================== MODELO DE DADOS ==========================
+  let tasks = JSON.parse(localStorage.getItem('zenithTasksPremium')) || [];
+  
+  // Tema inicial
+  if (localStorage.getItem('appTheme') === 'light') {
+    document.body.classList.add('light');
+    document.querySelector('#themeToggleBtn span').innerHTML = 'Tema Escuro';
+    document.querySelector('#themeToggleBtn i').className = 'fas fa-sun';
+  } else {
+    document.querySelector('#themeToggleBtn span').innerHTML = 'Tema Claro';
+    document.querySelector('#themeToggleBtn i').className = 'fas fa-moon';
+  }
+
+  // helpers
+  function saveToLocal() {
+    localStorage.setItem('zenithTasksPremium', JSON.stringify(tasks));
+    renderAll();
+  }
+
+  // adicionar tarefa com validação
+  function addTask() {
+    const textInput = document.getElementById('txt');
+    let text = textInput.value.trim();
+    if (!text) {
+      // feedback sutil
+      textInput.style.border = "1px solid #ef4444";
+      setTimeout(() => textInput.style.border = "", 1000);
+      return;
+    }
+    const cat = document.getElementById('cat').value;
+    const prio = document.getElementById('prio').value;
+    const dateRaw = document.getElementById('dateTask').value;
+    const today = dateRaw || "Sem data";
+    
+    const newTask = {
+      id: Date.now(),
+      text: text,
+      cat: cat,
+      prio: prio,
+      date: today,
+      done: false,
+      createdAt: new Date().toISOString()
+    };
+    tasks.unshift(newTask);
+    textInput.value = "";
+    saveToLocal();
+    // animação de sucesso visual
+    const btn = document.querySelector('.btn-primary');
+    btn.style.transform = "scale(0.96)";
+    setTimeout(() => btn.style.transform = "", 150);
+  }
+
+  // alternar done
+  function toggleTaskStatus(id) {
+    tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+    saveToLocal();
+  }
+
+  // deletar tarefa individual
+  function deleteTask(id) {
+    tasks = tasks.filter(t => t.id !== id);
+    saveToLocal();
+  }
+
+  // limpar concluídas
+  function clearCompletedTasks() {
+    const hasCompleted = tasks.some(t => t.done === true);
+    if (hasCompleted) {
+      tasks = tasks.filter(t => !t.done);
+      saveToLocal();
+    } else {
+      // pequeno aviso
+      const msgDiv = document.createElement('div');
+      msgDiv.innerText = "✨ Nenhuma tarefa concluída para limpar";
+      msgDiv.style.position = "fixed"; msgDiv.style.bottom = "20px"; msgDiv.style.left = "20px";
+      msgDiv.style.background = "#1e293b"; msgDiv.style.padding = "8px 18px"; msgDiv.style.borderRadius = "40px";
+      msgDiv.style.fontSize = "0.8rem"; msgDiv.style.zIndex = "999";
+      document.body.appendChild(msgDiv);
+      setTimeout(() => msgDiv.remove(), 1800);
+    }
+  }
+
+  // função de renderização premium com filtros e busca
+  function renderAll() {
+    const searchTerm = document.getElementById('search').value.toLowerCase();
+    const filterValue = document.getElementById('filter').value;
+    
+    let filtered = [...tasks];
+    
+    // busca textual
+    if (searchTerm) {
+      filtered = filtered.filter(t => t.text.toLowerCase().includes(searchTerm));
+    }
+    
+    // status filter
+    if (filterValue === 'open') filtered = filtered.filter(t => !t.done);
+    if (filterValue === 'done') filtered = filtered.filter(t => t.done);
+    
+    // atualizar estatísticas
+    const total = tasks.length;
+    const doneTotal = tasks.filter(t => t.done).length;
+    const pendingTotal = total - doneTotal;
+    document.getElementById('totalCount').innerText = total;
+    document.getElementById('doneCount').innerText = doneTotal;
+    document.getElementById('pendingCount').innerText = pendingTotal;
+    
+    const percentVal = total === 0 ? 0 : Math.round((doneTotal / total) * 100);
+    const progBar = document.getElementById('prog');
+    if (progBar) progBar.value = percentVal;
+    const percentSpan = document.getElementById('percentDisplay');
+    if (percentSpan) percentSpan.innerText = `${percentVal}%`;
+    
+    // container tasks
+    const container = document.getElementById('tasksList');
+    if (!container) return;
+    container.innerHTML = '';
+    
+    if (filtered.length === 0) {
+      container.innerHTML = `<div class="empty-state"><i class="fas fa-clipboard-list"></i><p>Nenhuma tarefa encontrada<br><span style="font-size:0.75rem;">Adicione uma nova missão!</span></p></div>`;
+      return;
+    }
+    
+    filtered.forEach(task => {
+      const taskDiv = document.createElement('div');
+      taskDiv.className = `task-item ${task.done ? 'done' : ''}`;
+      // prioridade na borda esquerda
+      let priorityClass = '';
+      if (task.prio === 'Alta') priorityClass = 'priority-high';
+      else if (task.prio === 'Média') priorityClass = 'priority-medium';
+      else priorityClass = 'priority-low';
+      taskDiv.classList.add(priorityClass);
+      
+      // badge de categoria dinâmico
+      let catClass = '';
+      let catIcon = '';
+      if (task.cat === 'Trabalho') { catClass = 'badge-work'; catIcon = '💼'; }
+      else if (task.cat === 'Estudo') { catClass = 'badge-study'; catIcon = '📚'; }
+      else if (task.cat === 'Pessoal') { catClass = 'badge-personal'; catIcon = '🧘'; }
+      else if (task.cat === 'Saúde') { catClass = 'badge-health'; catIcon = '🏋️'; }
+      
+      // prioridade ícone
+      let priorityIcon = '';
+      if (task.prio === 'Alta') priorityIcon = '🔴';
+      else if (task.prio === 'Média') priorityIcon = '🟠';
+      else priorityIcon = '🟢';
+      
+      taskDiv.innerHTML = `
+        <div class="task-left">
+          <input type="checkbox" class="task-check" ${task.done ? 'checked' : ''} onchange="toggleTaskStatus(${task.id})">
+          <div class="task-content">
+            <div class="task-title">${escapeHtml(task.text)}</div>
+            <div class="task-meta">
+              <span><i class="far fa-calendar-alt"></i> ${task.date || 'sem data'}</span>
+              <span class="badge ${catClass}"><i class="fas fa-tag"></i> ${task.cat}</span>
+              <span class="badge" style="background:#1e293b;">${priorityIcon} ${task.prio}</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn-delete" onclick="deleteTask(${task.id})"><i class="fas fa-trash-can"></i></button>
+      `;
+      container.appendChild(taskDiv);
+    });
+  }
+  
+  // função auxiliar para evitar XSS
+  function escapeHtml(str) {
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+      return c;
+    });
+  }
+  
+  // alternar tema com transição visual
+  function toggleTheme() {
+    document.body.c
